@@ -1,25 +1,38 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import NeuralField from "./NeuralField";
+import { Pause, Play } from "lucide-react";
+import { useState, useRef, type ReactNode } from "react";
 import "./hero.css";
 
 export default function Hero({ children }: { children: ReactNode }) {
   const scene = useRef<HTMLDivElement>(null);
+  const [still, setStill] = useState(false);
   function move(x: number, y: number) {
+    const root = scene.current?.parentElement;
+    root?.style.setProperty("--field-x", -x + "px");
+    root?.style.setProperty("--field-y", -y + "px");
     scene.current?.style.setProperty("--dx", x + "px");
     scene.current?.style.setProperty("--dy", y + "px");
   }
   return (
-    <section id="top" className="hj-hero" aria-labelledby="hero-name"
+    <section data-still={still} id="top" className="hj-hero" aria-labelledby="hero-name"
       onPointerMove={event => {
-        if (event.pointerType !== "mouse" || !window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)").matches) return;
+        if (still || event.pointerType !== "mouse" || !window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)").matches) return;
         const rect = event.currentTarget.getBoundingClientRect();
         move(((event.clientX - rect.left) / rect.width - .5) * 18,
              ((event.clientY - rect.top) / rect.height - .5) * 12);
       }}
       onPointerLeave={() => move(0, 0)}>
       <div ref={scene} className="hj-art" aria-hidden="true" />
-      <div className="hj-copy">{children}</div>
+      <div className="hj-copy">{children}<NeuralField /></div>
+      <button className="hj-toggle" type="button" onClick={() => {
+        move(0, 0);
+        setStill(!still);
+      }}>
+        {still ? <Play size={13} /> : <Pause size={13} />}
+        {still ? "Play effects" : "Pause effects"}
+      </button>
     </section>
   );
 }
