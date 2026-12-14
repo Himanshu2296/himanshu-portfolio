@@ -1,26 +1,318 @@
 @import "tailwindcss";
 
+/* ===================================== */
+/* 01. GLOBAL DESIGN TOKENS              */
+/* ===================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --background: #050508;
+  --background-secondary: #0b1120;
+  --surface: #111827;
+
+  --primary: #00e5ff;
+  --secondary: #8b5cf6;
+  --success: #10b981;
+
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+
+  --border: #1e293b;
+
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+
+  --transition: 300ms ease;
+
+  --radius-card: 24px;
+  --radius-button: 50px;
+
+  --max-width: 1440px;
 }
+
+/* ===================================== */
+/* 02. TAILWIND THEME                    */
+/* ===================================== */
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-success: var(--success);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ===================================== */
+/* 03. GLOBAL BASE STYLING               */
+/* ===================================== */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), sans-serif;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-space-grotesk), sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    line-height: 1.8;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 5px;
   }
 }
 
-body {
+/* ===================================== */
+/* 04. CUSTOM SCROLLBAR                  */
+/* ===================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ===================================== */
+/* 05. REUSABLE COMPONENTS               */
+/* ===================================== */
+
+@layer components {
+  .container-custom {
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 64px);
+  }
+
+  .section-padding {
+    padding-block: clamp(80px, 10vw, 150px);
+  }
+
+  .section-title {
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+
+  .section-label {
+    font-family: var(--font-jetbrains), monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  .gradient-text {
+    background: linear-gradient(100deg,
+        #ffffff,
+        #cbd5e1,
+        #64748b);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .accent-gradient {
+    background: linear-gradient(90deg,
+        var(--primary),
+        var(--secondary));
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    backdrop-filter: blur(20px);
+    transition:
+      transform var(--transition),
+      border-color var(--transition),
+      box-shadow var(--transition);
+  }
+
+  .glass-card:hover {
+    border-color: rgba(0, 229, 255, 0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 229, 255, 0.06);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 30px rgba(0, 229, 255, 0.4);
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent);
+  }
+}
+
+/* ===================================== */
+/* 06. FUTURISTIC BACKGROUND             */
+/* ===================================== */
+
+.background-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px),
+    linear-gradient(90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px);
+
+  background-size: 60px 60px;
+
+  mask-image: radial-gradient(ellipse at center,
+      black 15%,
+      transparent 80%);
+}
+
+.glow-cyan {
+  background: radial-gradient(circle,
+      rgba(0, 229, 255, 0.12),
+      transparent 70%);
+}
+
+.glow-violet {
+  background: radial-gradient(circle,
+      rgba(139, 92, 246, 0.12),
+      transparent 70%);
+}
+
+/* ===================================== */
+/* 07. ANIMATIONS                        */
+/* ===================================== */
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+/* ===================================== */
+/* 08. ACCESSIBILITY                     */
+/* ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
