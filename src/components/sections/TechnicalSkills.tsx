@@ -1,5 +1,6 @@
 "use client";
 
+import SkillBadge from "./SkillBadge";
 import { useState } from "react";
 import { technicalSkills } from "@/data/technicalSkills";
 import "./technical-skills.css";
@@ -49,7 +50,7 @@ function Tools({ title, items }: { title: string; items: string[] }) {
     <div className="ts-list" data-level={title}>
       <strong>{title}</strong>
       <ul aria-label={title}>
-        {items.map(item => <li key={item}>{item}</li>)}
+        {items.map(item => <SkillBadge key={item} name={item} />)}
       </ul>
     </div>
   );

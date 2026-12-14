@@ -1,0 +1,27 @@
+.ts-list { position:relative; }
+.ts-list li.hj-skill { padding:0; border:none; background:none; }
+.hj-skill button {
+  display:inline-flex; align-items:center; gap:8px; min-height:44px;
+  padding:6px 13px; border:1px solid #ffffff26; border-radius:14px;
+  background:#ffffff05; color:#edf5ff; font:inherit;
+}
+.hj-skill svg { color:var(--accent); flex:none; }
+.hj-skill button:is(:hover,:focus-visible,[aria-pressed="true"]) {
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 11%,#0a101b);
+}
+.hj-skill [role=tooltip]:not([hidden]) {
+  display:block; position:absolute; inset:100% 0 auto; z-index:10;
+  padding:12px 14px; background:#101b2b; color:#eef6ff; line-height:1.5;
+  border:1px solid #394962; border-left:3px solid var(--accent);
+  border-radius:12px; box-shadow:0 10px 24px #0007;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hj-skill svg,.hj-skill button { transition:transform .2s ease,background-color .2s,border-color .2s; }
+  .hj-skill button:is(:hover,:focus-visible) svg { transform:translateY(-2px) rotate(-6deg); }
+}
+.ts-grid article:has(.hj-skill [role=tooltip]:not([hidden])) { position:relative; z-index:2; }
+@media (hover:none) {
+  .ts-list:has([role=tooltip]:not([hidden])) { padding-bottom:7rem; }
+  .hj-skill [role=tooltip]:not([hidden]) { top:calc(100% - 6.5rem); }
+}
