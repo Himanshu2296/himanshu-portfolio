@@ -1,3 +1,4 @@
+import TechnicalSkills from "@/components/sections/TechnicalSkills";
 import Biography from "@/components/sections/Biography";
 import ProfileCard from "@/components/sections/ProfileCard";
 import RotatingRole from "@/components/sections/RotatingRole";
@@ -9,17 +10,6 @@ import Background from "@/components/layout/Background";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
 import { ArrowRight } from "lucide-react";
-
-const skills = [
-  "Python",
-  "Machine Learning",
-  "Generative AI",
-  "Computer Vision",
-  "LLMs",
-  "AI Automation",
-  "Next.js",
-  "TypeScript",
-];
 
 const projects = [
   {
@@ -152,18 +142,9 @@ export default function Home() {
             />
             <div className="glass-card p-5 sm:p-8 xl:p-10">
               <Biography />
-              <div className="mt-8 flex flex-wrap gap-3">
-                {skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-slate-300"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
+          <TechnicalSkills />
         </section>
 
         <section id="projects" className="container-custom section-padding">
