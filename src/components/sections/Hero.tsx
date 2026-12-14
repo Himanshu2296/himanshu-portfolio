@@ -2,9 +2,10 @@
 
 import VoiceIntro from "./VoiceIntro";
 import NeuralField from "./NeuralField";
-import { Pause, Play } from "lucide-react";
+import { ArrowDown, Pause, Play } from "lucide-react";
 import { useState, useRef, type ReactNode } from "react";
 import "./hero.css";
+import "./hero-footer.css";
 
 export default function Hero({ children }: { children: ReactNode }) {
   const scene = useRef<HTMLDivElement>(null);
@@ -27,13 +28,19 @@ export default function Hero({ children }: { children: ReactNode }) {
       onPointerLeave={() => move(0, 0)}>
       <div ref={scene} className="hj-art" aria-hidden="true" />
       <div className="hj-copy">{children}<VoiceIntro /><NeuralField /></div>
-      <button className="hj-toggle" type="button" onClick={() => {
-        move(0, 0);
-        setStill(!still);
-      }}>
-        {still ? <Play size={13} /> : <Pause size={13} />}
-        {still ? "Play effects" : "Pause effects"}
-      </button>
+      <div className="hj-bottom">
+        <a className="hj-scroll" href="#about" aria-label="Scroll to About me">
+          <span className="hj-ring"><ArrowDown size={16} aria-hidden="true" /></span>
+          About me
+        </a>
+        <button className="hj-toggle" type="button" onClick={() => {
+          move(0, 0);
+          setStill(!still);
+        }}>
+          {still ? <Play size={13} /> : <Pause size={13} />}
+          {still ? "Play effects" : "Pause effects"}
+        </button>
+      </div>
     </section>
   );
 }

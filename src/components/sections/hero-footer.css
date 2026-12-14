@@ -1,0 +1,64 @@
+/* Leave room for the link and effects control under the hero copy. */
+#top.hj-hero { padding-bottom: 94px; }
+#top .hj-bottom {
+  position: absolute;
+  inset: auto max(5vw, (100vw - 1360px) / 2) 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#top .hj-bottom .hj-toggle {
+  position: static;
+  min-height: 44px;
+}
+.hj-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  color: #cae2ef;
+  font: 600 11px/1.4 var(--font-jetbrains, monospace);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 24px;
+}
+.hj-scroll:focus-visible { outline: 2px solid #59eaff; outline-offset: 4px; }
+.hj-ring {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #59eaff;
+  border: 1px solid #59eaff77;
+  border-radius: 50%;
+  background: #091523bd;
+  transition: border-color .25s, box-shadow .25s;
+}
+.hj-scroll:is(:hover,:focus-visible) .hj-ring {
+  border-color: #59eaff;
+  box-shadow: 0 0 18px #00e5ff33;
+}
+@keyframes hj-down {
+  0%, 65%, 100% { transform: translateY(-1px); }
+  32% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hj-scroll svg { animation: hj-down 2.2s ease-in-out infinite; }
+  [data-still="true"] .hj-scroll svg { animation-play-state: paused; }
+}
+/* When the network moves beneath the text, give it a separate strip. */
+#top.hj-hero:has(details[open]) { padding-bottom: 152px; }
+@media (max-width:899px),(max-aspect-ratio:9/10),(max-height:820px) {
+  #top.hj-hero { padding-bottom: 152px; }
+  #top .hj-copy .hj-field { width: 90%; }
+}
+@media (max-width:340px) {
+  .hj-scroll { gap: 6px; letter-spacing: .06em; }
+  #top .hj-bottom .hj-toggle { padding-inline: 8px; }
+}
+@media (max-width:290px) {
+  #top.hj-hero, #top.hj-hero:has(details[open]) { padding-bottom: 206px; }
+}
