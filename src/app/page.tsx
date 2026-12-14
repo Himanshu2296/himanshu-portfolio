@@ -1,3 +1,5 @@
+import ProfileCard from "@/components/sections/ProfileCard";
+import RotatingRole from "@/components/sections/RotatingRole";
 import Hero from "@/components/sections/Hero";
 import Navbar from "@/components/layout/Navbar";
 import { existsSync } from "node:fs";
@@ -120,7 +122,7 @@ export default function Home() {
             <span className="gradient-text">HIMANSHU</span>{" "}<br />
             <span className="accent-gradient">JAISWAL.</span>
           </h1>
-          <p className="hj-role">AI &amp; ML Developer</p>
+          <RotatingRole />
           <p className="hj-summary">
             I build Python applications that run language models locally,
             analyze traffic video and automate everyday tasks.
@@ -135,12 +137,17 @@ export default function Home() {
         </Hero>
 
         <section id="about" className="container-custom section-padding">
-          <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
-            <SectionHeading
-              number="01"
-              label="About"
-              title="Curious by nature."
-              description="I enjoy turning complex ideas into clear, useful software."
+          <SectionHeading
+            number="01"
+            label="About"
+            title="Curious by nature."
+            description="I enjoy turning complex ideas into clear, useful software."
+          />
+          <div className="hj-about-layout">
+            <ProfileCard
+              name={profile.name}
+              github={profile.social.github}
+              linkedin={profile.social.linkedin}
             />
             <div className="glass-card p-8 md:p-10">
               <p className="text-xl leading-relaxed text-slate-200">
