@@ -1,0 +1,26 @@
+.hj-voice { margin-top:16px; font-size:13px; color:#d2e1ee; }
+.hj-controls,.hj-controls button,.hj-wave { display:flex; align-items:center; gap:9px; }
+.hj-controls button {
+  min-height:44px; min-width:44px; justify-content:center; padding:0 12px;
+  border:1px solid #71e7ff44; background:#03111dcc; border-radius:24px;
+  color:#91efff; font-weight:600;
+}
+.hj-controls button:hover { border-color:#00e5ff; }
+.hj-wave { gap:3px; height:20px; }
+.hj-wave i { width:2px; border-radius:2px; background:currentColor; transform:scaleY(.45); }
+.hj-voice summary { cursor:pointer; width:fit-content; padding:8px 2px; }
+.hj-voice summary:hover { color:white; }
+.hj-voice p { max-width:52ch; padding:14px; border-radius:14px; background:#050811dc; font-size:15px; }
+.hj-voice [role=status]:not(:empty) { margin-top:8px; }
+@keyframes hj-sound { from {transform:scaleY(.22)} to {transform:scaleY(1)} }
+@media (prefers-reduced-motion:no-preference) {
+  .hj-hero[data-still=false] .hj-wave[data-playing=true] i {
+    animation:hj-sound .42s ease-in-out alternate infinite;
+  }
+}
+/* Keep the decorative network below the controls when the transcript opens. */
+.hj-hero:has(.hj-voice details[open]) { padding-bottom:100px; }
+.hj-copy:has(.hj-voice details[open]) .hj-field { top:calc(100% + 10px); bottom:auto; height:40px; width:50%; }
+@media (min-width:900px) and (min-aspect-ratio:9/10) {
+  .hj-copy:has(.hj-voice) .hj-field { max-height:clamp(22px,calc(50svh - 386px),82px); }
+}

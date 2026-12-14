@@ -1,5 +1,6 @@
 "use client";
 
+import VoiceIntro from "./VoiceIntro";
 import NeuralField from "./NeuralField";
 import { Pause, Play } from "lucide-react";
 import { useState, useRef, type ReactNode } from "react";
@@ -25,7 +26,7 @@ export default function Hero({ children }: { children: ReactNode }) {
       }}
       onPointerLeave={() => move(0, 0)}>
       <div ref={scene} className="hj-art" aria-hidden="true" />
-      <div className="hj-copy">{children}<NeuralField /></div>
+      <div className="hj-copy">{children}<VoiceIntro /><NeuralField /></div>
       <button className="hj-toggle" type="button" onClick={() => {
         move(0, 0);
         setStill(!still);
