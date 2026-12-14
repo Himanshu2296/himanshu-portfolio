@@ -1,3 +1,5 @@
+import ContactPanel from "@/components/sections/ContactPanel";
+import { email, networks, openToWork } from "@/data/availability";
 import CurrentlyLearning from "@/components/sections/CurrentlyLearning";
 import TechnicalSkills from "@/components/sections/TechnicalSkills";
 import Biography from "@/components/sections/Biography";
@@ -75,33 +77,8 @@ function GithubIcon() {
   );
 }
 
-function LinkedinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-      <path d="M6.4 8.2H3.2V21h3.2V8.2ZM4.8 3A1.87 1.87 0 1 0 4.8 6.74 1.87 1.87 0 0 0 4.8 3ZM21 13.65c0-3.87-2.07-5.67-4.82-5.67a4.17 4.17 0 0 0-3.78 2.08V8.2H9.2V21h3.2v-6.33c0-1.67.32-3.29 2.39-3.29 2.04 0 2.07 1.91 2.07 3.4V21H20.06v-7.35h.94Z" />
-    </svg>
-  );
-}
-
-function MailIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="2"
-    >
-      <path d="M3.5 5.5h17v13h-17zM4 6l8 7 8-7" />
-    </svg>
-  );
-}
-
 export default function Home() {
   const hasResume = existsSync(join(process.cwd(), "public", "resume.pdf"));
-  const email = profile.social.email.trim();
   return (
     <>
       <Background />
@@ -109,7 +86,7 @@ export default function Home() {
       <Navbar />
       <main className="relative z-10">
         <Hero>
-          <div className="hj-status">Available for opportunities</div>
+          <div className="hj-status" data-open={openToWork}>{openToWork ? "Available for opportunities" : "AI & ML · Lucknow, India"}</div>
           <h1 id="hero-name">
             <span className="gradient-text">HIMANSHU</span>{" "}<br />
             <span className="accent-gradient">JAISWAL.</span>
@@ -138,8 +115,7 @@ export default function Home() {
           <div className="hj-about-layout">
             <ProfileCard
               name={profile.name}
-              github={profile.social.github}
-              linkedin={profile.social.linkedin}
+              links={networks}
             />
             <div className="glass-card p-5 sm:p-8 xl:p-10">
               <Biography />
@@ -186,7 +162,7 @@ export default function Home() {
             ))}
           </div>
           <a
-            href="https://github.com/Himanshu2296"
+            href={profile.social.github}
             target="_blank"
             rel="noopener noreferrer"
             className="
@@ -253,7 +229,7 @@ export default function Home() {
               ) : email ? (
               <a
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-bold transition-colors hover:border-primary hover:text-primary"
-                href={`mailto:${profile.social.email.trim()}?subject=Resume%20request`}
+                href={`mailto:${email}?subject=Resume%20request`}
               >
                 Request full resume
                 <ArrowIcon />
@@ -326,30 +302,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="container-custom section-padding">
-          <div className="glass-card overflow-hidden p-8 md:p-12">
-            <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-              <div>
-                <p className="section-label">Have a project in mind?</p>
-                <h2 className="mt-5 max-w-3xl font-heading text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.95] tracking-[-0.06em]">
-                  Let&apos;s build something useful.
-                </h2>
-              </div>
-              <div>
-                <p className="text-sm leading-7 text-muted">
-                  I&apos;m open to internships, collaborations, and
-                  interesting problems in AI and software development.
-                </p>
-                <a
-                  className="mt-7 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black transition-all hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(0,229,255,0.3)]"
-                  href={email ? `mailto:${email}?subject=Portfolio%20enquiry` : profile.social.github}
-                >
-                  {email ? <><MailIcon /> Start a conversation</> : <><GithubIcon /> View GitHub</>}
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ContactPanel email={email} links={networks} available={openToWork} resume={hasResume} />
 
         <footer className="container-custom py-10">
           <div className="divider mb-8" />
@@ -357,33 +310,7 @@ export default function Home() {
             <p className="font-mono text-xs text-muted">
               &copy; 2026 {profile.name}
             </p>
-            <div className="flex items-center gap-4">
-              <a
-                className="text-muted transition-colors hover:text-primary"
-                href={profile.social.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-              >
-                <GithubIcon />
-              </a>
-              {profile.social.linkedin.trim() && (<a
-                className="text-muted transition-colors hover:text-primary"
-                href={profile.social.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-              >
-                <LinkedinIcon />
-              </a>)}
-              {email && (<a
-                className="text-muted transition-colors hover:text-primary"
-                href={`mailto:${profile.social.email.trim()}`}
-                aria-label="Email"
-              >
-                <MailIcon />
-              </a>)}
-            </div>
+            <a className="action-link text-primary" href="#top">Back to top ↑</a>
           </div>
         </footer>
       </main>

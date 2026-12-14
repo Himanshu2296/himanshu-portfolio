@@ -5,7 +5,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import type { PointerEvent } from "react";
 import "./profile-card.css";
 
-type Props = { name: string; github: string; linkedin?: string };
+type Props = { name: string; links: { title: string; url: string }[] };
 
 function reset(card: HTMLElement) {
   for (const key of ["--pitch", "--yaw", "--light-x", "--light-y"]) {
@@ -30,12 +30,7 @@ function tilt(event: PointerEvent<HTMLElement>) {
   card.style.setProperty("--light-y", y * 100 + "%");
 }
 
-export default function ProfileCard({ name, github, linkedin }: Props) {
-  const links = [
-    { title: "GitHub", url: github },
-    { title: "LinkedIn", url: linkedin?.trim() },
-    { title: "X", url: "https://x.com/himanshu2tech" },
-  ];
+export default function ProfileCard({ name, links }: Props) {
   return (
     <article className="hj-profile" aria-label={name + " profile"}
       onPointerMove={tilt}
