@@ -1,3 +1,4 @@
+import CurrentlyLearning from "@/components/sections/CurrentlyLearning";
 import TechnicalSkills from "@/components/sections/TechnicalSkills";
 import Biography from "@/components/sections/Biography";
 import ProfileCard from "@/components/sections/ProfileCard";
@@ -145,6 +146,7 @@ export default function Home() {
             </div>
           </div>
           <TechnicalSkills />
+          <CurrentlyLearning />
         </section>
 
         <section id="projects" className="container-custom section-padding">

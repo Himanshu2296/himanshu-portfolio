@@ -1,0 +1,28 @@
+#learning { margin-top:clamp(56px,7vw,104px); }
+#learning h3 { font-size:clamp(32px,4vw,52px); line-height:1.12; }
+.learn-hint { margin:12px 0 26px; color:#bac9da; }
+.learn-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:16px; }
+.learn-card {
+  --tone:#71eaff;
+  border:1px solid #ffffff21; border-radius:20px;
+  background:linear-gradient(120deg,#0e1c29de,#090b14f0);
+}
+.learn-card[data-state="Planned"] { --tone:#c3aeff; background:linear-gradient(120deg,#15142bba,#090b14ee); }
+.learn-card[data-state="Complete"] { --tone:#60e6b0; }
+.learn-card:is(:hover,[open]) { border-color:color-mix(in srgb,var(--tone) 50%,transparent); }
+.learn-card summary { list-style:none; padding:22px; border-radius:20px; cursor:pointer; }
+.learn-card summary::-webkit-details-marker { display:none; }
+.learn-card summary:focus-visible { outline:2px solid var(--tone); outline-offset:3px; }
+.learn-meta,.learn-meta span { display:flex; align-items:center; gap:10px; }
+.learn-meta { justify-content:space-between; color:var(--tone); font:600 11px/1.6 var(--font-jetbrains,monospace); letter-spacing:.08em; text-transform:uppercase; }
+.learn-card[open] .learn-meta svg { transform:rotate(180deg); }
+.learn-card strong { display:block; margin:14px 0 6px; font:700 22px/1.2 var(--font-space-grotesk,sans-serif); letter-spacing:-.03em; }
+.learn-goal { display:block; color:#c1cddd; font-size:15px; line-height:1.55; }
+.learn-track { margin-top:20px; display:flex; gap:5px; }
+.learn-track i { flex:1; height:4px; border-radius:3px; background:#344052; }
+.learn-track i[data-done=true] { background:var(--tone); }
+.learn-card ol { margin:0 22px; padding:16px 0; border-top:1px solid #ffffff1f; list-style:none; }
+.learn-card li { display:grid; grid-template-columns:18px 1fr; gap:9px; align-items:baseline; margin:6px 0; font-size:14px; color:#cbd6e3; }
+.learn-card li[data-done=true] svg { color:var(--tone); }
+@media (prefers-reduced-motion:no-preference) { .learn-meta svg { transition:transform .2s ease; } }
+@media (max-width:740px) { .learn-grid { grid-template-columns:1fr; } }
