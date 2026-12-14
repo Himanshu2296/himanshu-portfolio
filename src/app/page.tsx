@@ -1,3 +1,4 @@
+import Biography from "@/components/sections/Biography";
 import ProfileCard from "@/components/sections/ProfileCard";
 import RotatingRole from "@/components/sections/RotatingRole";
 import Hero from "@/components/sections/Hero";
@@ -141,7 +142,7 @@ export default function Home() {
             number="01"
             label="About"
             title="Curious by nature."
-            description="I enjoy turning complex ideas into clear, useful software."
+            description="I build tools for local AI and computer vision."
           />
           <div className="hj-about-layout">
             <ProfileCard
@@ -149,15 +150,8 @@ export default function Home() {
               github={profile.social.github}
               linkedin={profile.social.linkedin}
             />
-            <div className="glass-card p-8 md:p-10">
-              <p className="text-xl leading-relaxed text-slate-200">
-                {profile.description}
-              </p>
-              <p className="mt-5 text-base text-muted">
-                My work sits at the intersection of machine learning,
-                generative AI, and thoughtful product design. I care about
-                building systems that are useful, understandable, and reliable.
-              </p>
+            <div className="glass-card p-5 sm:p-8 xl:p-10">
+              <Biography />
               <div className="mt-8 flex flex-wrap gap-3">
                 {skills.map((skill) => (
                   <span
