@@ -1,0 +1,69 @@
+.hj-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f8fafc;
+  background: #050508;
+  display: grid;
+  align-items: center;
+  min-height: min(100svh, 960px);
+  padding: 128px max(5vw, (100vw - 1360px)/2) 80px;
+}
+.hj-art {
+  position: absolute;
+  z-index: -2;
+  inset: -12px;
+  background: url("/images/himanshu.webp") 77% 40% / cover no-repeat;
+  transition: transform .55s ease-out;
+  transform: translate3d(var(--dx,0px),var(--dy,0px),0);
+}
+.hj-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top,#050508,transparent 20%),
+    linear-gradient(90deg,#050508ba 0%,#05050888 42%,transparent 67%);
+}
+.hj-copy { width: min(51vw,730px); min-width: 0; }
+.hj-copy h1 {
+  font-family: var(--font-space-grotesk), Arial, sans-serif;
+  font-size: min(9vw,126px); font-weight: 700;
+  line-height: .96; letter-spacing: -.065em; margin: 26px 0;
+}
+.hj-copy .hj-status,.hj-role {
+  font: 600 12px/1.55 var(--font-jetbrains,monospace);
+  letter-spacing: .14em; color: #59eaff; text-transform: uppercase;
+}
+.hj-status::before {
+  content:""; display:inline-block; width:8px; height:8px;
+  margin-right:10px; background:#34d399; border-radius:50%;
+}
+.hj-copy .hj-summary { margin: 16px 0 30px; max-width: 48ch; color: #c0ccda; font-size: clamp(16px,1.4vw,20px); line-height: 1.55; }
+.hj-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.hj-actions a {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:48px; padding:0 19px; border:1px solid #ffffff40;
+  color:#fff; background:#080d16b3; border-radius:40px;
+  font-size:14px; font-weight:600; text-decoration:none;
+}
+.hj-actions a:first-child { background:#00e5ff; color:#04101a; border-color:transparent; }
+.hj-actions a:hover { border-color:#00e5ff; box-shadow:0 0 18px #00e5ff33; }
+@keyframes hj-enter { from {opacity:0;transform:translateY(14px)} to {opacity:1;transform:none} }
+@media (prefers-reduced-motion:no-preference) {
+  .hj-copy > * { animation:hj-enter .6s ease-out backwards; }
+  .hj-copy h1 { animation-delay:.08s; }
+  .hj-copy p { animation-delay:.16s; }
+  .hj-actions { animation-delay:.24s; }
+}
+@media (min-aspect-ratio: 2/1) {
+  .hj-art { background-size: auto 100%; background-position:right center; mask-image:linear-gradient(to left,black 0%,black 34%,transparent 65%); }
+}
+@media (max-width:899px), (max-aspect-ratio: 9/10) {
+  .hj-hero { display:block; padding:0 6vw 50px; min-height:0; }
+  .hj-art { position:relative; inset:auto; margin:66px -6vw 0; height:clamp(300px,82vw,550px);
+    background-position: 82% 12%; background-size: max(145vw, 540px) auto;
+    mask-image:linear-gradient(transparent,black 9%,black 66%,transparent); transform:none; }
+  .hj-hero::before { display:none; }
+  .hj-copy { width:100%; margin-top:-24px; }
+  .hj-copy h1 { font-size:min(15.6vw,98px); margin:16px 0; }
+  .hj-copy .hj-status,.hj-role { font-size:10px; }
+  .hj-actions a { padding-inline:14px; font-size:13px; }
+}

@@ -1,6 +1,11 @@
+import Hero from "@/components/sections/Hero";
+import Navbar from "@/components/layout/Navbar";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Background from "@/components/layout/Background";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
+import { ArrowRight } from "lucide-react";
 
 const skills = [
   "Python",
@@ -16,24 +21,24 @@ const skills = [
 const projects = [
   {
     number: "01",
-    title: "AI Assistant",
+    title: "JARVIS — AI Assistant",
     description:
       "A conversational assistant designed to understand requests, retrieve context, and help automate everyday tasks.",
     tags: ["LLMs", "Python", "Automation"],
   },
   {
     number: "02",
-    title: "Vision Analytics",
+    title: "TrafficGuard AI",
     description:
-      "A computer vision project for detecting objects and extracting useful information from live video streams.",
+      "An academic project using YOLO and ByteTrack to flag potential traffic violations for review.",
     tags: ["YOLO", "OpenCV", "Computer Vision"],
   },
   {
     number: "03",
-    title: "Local AI Workflow",
+    title: "Local LLM System",
     description:
-      "A private, local-first workflow for experimenting with language models and building intelligent tools.",
-    tags: ["Local LLMs", "Python", "AI Agents"],
+      "A Python interface for running Qwen3 4B locally through Ollama on Windows.",
+    tags: ["Ollama", "Python", "Qwen3"],
   },
 ];
 
@@ -101,83 +106,33 @@ function MailIcon() {
 }
 
 export default function Home() {
+  const hasResume = existsSync(join(process.cwd(), "public", "resume.pdf"));
+  const email = profile.social.email.trim();
   return (
     <>
       <Background />
 
+      <Navbar />
       <main className="relative z-10">
-        <header className="container-custom flex flex-wrap items-center justify-between gap-5 py-7">
-          <a
-            className="font-heading text-2xl font-bold"
-            href="#top"
-            aria-label="Himanshu Jaiswal, back to top"
-          >
-            HJ<span className="text-primary">.</span>
-          </a>
-          <nav
-            className="order-3 flex w-full flex-wrap justify-center gap-5 text-xs font-semibold text-muted md:order-none md:w-auto md:gap-8"
-            aria-label="Main navigation"
-          >
-            <a className="transition-colors hover:text-primary" href="#about">
-              About
+        <Hero>
+          <div className="hj-status">Available for opportunities</div>
+          <h1 id="hero-name">
+            <span className="gradient-text">HIMANSHU</span>{" "}<br />
+            <span className="accent-gradient">JAISWAL.</span>
+          </h1>
+          <p className="hj-role">AI &amp; ML Developer</p>
+          <p className="hj-summary">
+            I build Python applications that run language models locally,
+            analyze traffic video and automate everyday tasks.
+          </p>
+          <div className="hj-actions">
+            <a href="#projects">Explore My Work <ArrowRight size={18} aria-hidden="true" /></a>
+            {hasResume && <a href="/resume.pdf" download>Download resume</a>}
+            <a href={profile.social.github} target="_blank" rel="noreferrer">
+              <GithubIcon /> GitHub
             </a>
-            <a className="transition-colors hover:text-primary" href="#projects">
-              Projects
-            </a>
-            <a className="transition-colors hover:text-primary" href="#resume">
-              Resume
-            </a>
-            <a className="transition-colors hover:text-primary" href="#blog">
-              Blog
-            </a>
-          </nav>
-          <a
-            className="inline-flex items-center gap-2 text-xs font-bold text-primary"
-            href="#contact"
-          >
-            Let&apos;s talk
-            <ArrowIcon />
-          </a>
-        </header>
-
-        <section
-          id="top"
-          className="container-custom flex min-h-[82svh] flex-col justify-center py-20"
-        >
-          <div className="max-w-5xl animate-fade-up">
-            <div className="mb-7 flex items-center gap-3">
-              <span className="h-2 w-2 rounded-full bg-success" />
-              <span className="section-label">Available for opportunities</span>
-            </div>
-            <h1 className="font-heading text-[clamp(3.8rem,10vw,9.2rem)] leading-[0.86] font-bold tracking-[-0.07em]">
-              <span className="gradient-text">HIMANSHU</span>
-              <br />
-              <span className="accent-gradient">JAISWAL.</span>
-            </h1>
-            <p className="mt-8 max-w-2xl text-lg text-muted md:text-xl">
-              {profile.tagline} I build thoughtful AI tools and intelligent
-              systems with a focus on practical impact.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-black transition-all hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(0,229,255,0.3)]"
-                href="#projects"
-              >
-                Explore my work
-                <ArrowIcon />
-              </a>
-              <a
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold transition-all hover:-translate-y-1 hover:border-primary/50"
-                href={profile.social.github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <GithubIcon />
-                GitHub
-              </a>
-            </div>
           </div>
-        </section>
+        </Hero>
 
         <section id="about" className="container-custom section-padding">
           <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
@@ -214,16 +169,16 @@ export default function Home() {
           <SectionHeading
             number="02"
             label="Selected work"
-            title="Projects built to learn and solve."
+            title="Featured projects."
             description="A selection of practical experiments and applications across AI, vision, and automation."
           />
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {projects.map((project) => (
               <article
-                className="glass-card group flex min-h-[360px] flex-col p-8"
+                className="glass-card group flex flex-col p-6 md:p-8"
                 key={project.title}
               >
-                <div className="mb-14 flex items-center justify-between">
+                <div className="mb-7 flex items-center justify-between">
                   <span className="font-mono text-xs text-primary">
                     / {project.number}
                   </span>
@@ -247,13 +202,18 @@ export default function Home() {
             ))}
           </div>
           <a
-            className="mt-9 inline-flex items-center gap-2 text-sm font-bold text-primary"
-            href={profile.social.github}
+            href="https://github.com/Himanshu2296"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            className="
+              action-link mt-8
+              text-sm
+              font-medium
+              text-primary
+            "
           >
-            View all work on GitHub
-            <ArrowIcon />
+            View All Work on GitHub
+            <ArrowRight size={20} />
           </a>
         </section>
 
@@ -304,6 +264,9 @@ export default function Home() {
                 </p>
               </article>
 
+              {hasResume ? (
+                <a className="action-link text-primary" href="/resume.pdf" download>Download resume <ArrowIcon /></a>
+              ) : email ? (
               <a
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-bold transition-colors hover:border-primary hover:text-primary"
                 href={`mailto:${profile.social.email.trim()}?subject=Resume%20request`}
@@ -311,6 +274,7 @@ export default function Home() {
                 Request full resume
                 <ArrowIcon />
               </a>
+              ) : null}
             </div>
           </div>
         </section>
@@ -394,10 +358,9 @@ export default function Home() {
                 </p>
                 <a
                   className="mt-7 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-black transition-all hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(0,229,255,0.3)]"
-                  href={`mailto:${profile.social.email.trim()}?subject=Portfolio%20enquiry`}
+                  href={email ? `mailto:${email}?subject=Portfolio%20enquiry` : profile.social.github}
                 >
-                  <MailIcon />
-                  Start a conversation
+                  {email ? <><MailIcon /> Start a conversation</> : <><GithubIcon /> View GitHub</>}
                 </a>
               </div>
             </div>
@@ -420,7 +383,7 @@ export default function Home() {
               >
                 <GithubIcon />
               </a>
-              <a
+              {profile.social.linkedin.trim() && (<a
                 className="text-muted transition-colors hover:text-primary"
                 href={profile.social.linkedin}
                 target="_blank"
@@ -428,14 +391,14 @@ export default function Home() {
                 aria-label="LinkedIn"
               >
                 <LinkedinIcon />
-              </a>
-              <a
+              </a>)}
+              {email && (<a
                 className="text-muted transition-colors hover:text-primary"
                 href={`mailto:${profile.social.email.trim()}`}
                 aria-label="Email"
               >
                 <MailIcon />
-              </a>
+              </a>)}
             </div>
           </div>
         </footer>
