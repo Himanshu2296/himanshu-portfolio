@@ -1,0 +1,36 @@
+/* Animate the wrapper so card hover transforms remain independent. */
+#featured-grid .hj-project-slot { min-width:0; display:grid; grid-template-columns:minmax(0,1fr); }
+#featured-grid .project-card { min-width:0; overflow-wrap:anywhere; }
+#featured-grid .project-preview { aspect-ratio:16/9; }
+#featured-grid .project-actions a:focus-visible {
+  outline:2px solid var(--project-color,#60eaff); outline-offset:3px; border-radius:5px;
+}
+#featured-grid .project-card { transition:transform .25s ease, border-color .25s ease; }
+#featured-grid .project-tags span { transition:color .2s ease,border-color .2s ease; }
+#featured-grid .hj-project-slot:not([data-onscreen]) .project-orbit,
+#featured-grid[data-background] .project-orbit { animation-play-state:paused; }
+@keyframes hj-project-in {
+  from { opacity:.5; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #featured-grid .hj-project-slot[data-enter] {
+    animation:hj-project-in 340ms cubic-bezier(.2,.75,.3,1) var(--enter-delay,0ms) backwards;
+  }
+  #featured-grid .hj-project-slot[data-enter]:focus-within { animation-duration:0s; animation-delay:0s; }
+}
+#top[data-still="true"] ~ #projects #featured-grid .hj-project-slot,
+#top[data-still="true"] ~ #projects #featured-grid .project-orbit { animation:none; }
+#top[data-still="true"] ~ #projects #featured-grid :is(.project-card,.project-image) {
+  transition:none; transform:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  #featured-grid .project-orbit, #featured-grid .hj-project-slot { animation:none; }
+  #featured-grid :is(.project-card,.project-image) { transition:none; transform:none; }
+}
+@media (max-width:480px) {
+  #featured-grid .project-actions { gap:6px 14px; }
+  #featured-grid .project-status { max-width:calc(100% - 96px); }
+  #featured-grid .project-symbol svg { width:36px; height:36px; }
+  #featured-grid .project-art-label { bottom:7px; }
+}
