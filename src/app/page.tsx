@@ -14,29 +14,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
 import { ArrowRight } from "lucide-react";
 
-const projects = [
-  {
-    number: "01",
-    title: "JARVIS — AI Assistant",
-    description:
-      "A conversational assistant designed to understand requests, retrieve context, and help automate everyday tasks.",
-    tags: ["LLMs", "Python", "Automation"],
-  },
-  {
-    number: "02",
-    title: "TrafficGuard AI",
-    description:
-      "An academic project using YOLO and ByteTrack to flag potential traffic violations for review.",
-    tags: ["YOLO", "OpenCV", "Computer Vision"],
-  },
-  {
-    number: "03",
-    title: "Local LLM System",
-    description:
-      "A Python interface for running Qwen3 4B locally through Ollama on Windows.",
-    tags: ["Ollama", "Python", "Qwen3"],
-  },
-];
+import { featuredProjects } from "@/data/projects";
 
 const posts = [
   {
@@ -130,19 +108,21 @@ export default function Home() {
             number="02"
             label="Selected work"
             title="Featured projects."
-            description="A selection of practical experiments and applications across AI, vision, and automation."
+            description="Local AI, computer vision and machine learning projects."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project) => (
+          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-2">
+            {featuredProjects.map((project, index) => (
               <article
                 className="glass-card group flex flex-col p-6 md:p-8"
-                key={project.title}
+                key={project.slug} id={project.slug}
               >
-                <div className="mb-7 flex items-center justify-between">
+                <div className="mb-7 flex flex-wrap gap-2 items-center justify-between">
                   <span className="font-mono text-xs text-primary">
-                    / {project.number}
+                    / {String(index + 1).padStart(2, "0")} · {project.category}
                   </span>
-                  <span className="h-2 w-2 rounded-full bg-primary opacity-60 transition-all group-hover:scale-150 group-hover:opacity-100" />
+                  {project.status && (
+                    <span className="text-xs text-slate-300">{project.status}</span>
+                  )}
                 </div>
                 <h3 className="font-heading text-2xl">{project.title}</h3>
                 <p className="mt-4 flex-1 text-sm leading-7 text-muted">
@@ -158,6 +138,24 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
+                {(project.repository || project.demo) && (
+                  <div className="mt-5 flex flex-wrap gap-4 text-sm text-primary">
+                    {project.repository && (
+                      <a href={project.repository} target="_blank" rel="noopener noreferrer"
+                        aria-label={project.title + " source on GitHub"}
+                        className="action-link min-h-11 hover:underline">
+                        GitHub <ArrowRight aria-hidden="true" />
+                      </a>
+                    )}
+                    {project.demo && (
+                      <a href={project.demo} target="_blank" rel="noopener noreferrer"
+                        aria-label={project.title + " live demo"}
+                        className="action-link min-h-11 hover:underline">
+                        Live demo <ArrowRight aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                )}
               </article>
             ))}
           </div>
