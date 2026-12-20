@@ -141,8 +141,8 @@
   }
 
   .section-padding {
-    padding-block: clamp(80px, 10vw, 150px);
-  }
+  padding-block: clamp(64px, 7vw, 110px);
+}
 
   .section-title {
     font-size: clamp(2.5rem, 6vw, 6rem);
@@ -315,4 +315,77 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Action links and buttons */
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.action-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.action-link:hover svg {
+  transform: translateX(5px);
+}
+/* Phase 3 */
+main a svg { width: 20px; height: 20px; flex: none; }
+main a.inline-flex { max-width: 100%; }
+.hj-bar {
+  position: fixed;
+  z-index: 50;
+  inset: 20px 0 auto;
+  width: min(94%, 1050px);
+  margin: auto;
+  padding: 8px clamp(16px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 40px;
+  border: 1px solid #ffffff20;
+  background: #080b13bd;
+  backdrop-filter: blur(20px);
+  font-size: 14px;
+  font-weight: 600;
+  transition: top .25s, background .25s, box-shadow .25s;
+}
+.hj-bar[data-scrolled="true"] {
+  top: 10px;
+  background: #080b13ed;
+  box-shadow: 0 8px 28px #0005;
+}
+.hj-bar a, .hj-menu { display: inline-flex; align-items: center; min-height: 44px; }
+.hj-bar nav { display: flex; gap: clamp(18px, 3vw, 40px); color: #b2bdce; }
+.hj-bar nav a { position: relative; transition: color .2s; }
+.hj-bar nav a::after {
+  content: ""; position: absolute; inset: auto 0 2px; height: 2px;
+  background: var(--primary); transform: scaleX(0); transition: transform .2s;
+}
+.hj-bar nav a:is(:hover,[aria-current])::after { transform: scaleX(1); }
+.hj-bar a:is(:hover,[aria-current]) { color: var(--primary); }
+.hj-menu { display: none; }
+@media (width < 768px) {
+  .hj-menu { display: inline-flex; justify-content: center; width: 44px; order: 3; }
+  .hj-bar .action-link { margin-left: auto; margin-right: 10px; }
+  .hj-bar nav {
+    display: none; position: absolute; inset: calc(100% + 8px) 0 auto;
+    padding: 12px 24px; border-radius: 22px; background: #0b1120;
+    border: 1px solid #ffffff22; flex-direction: column; gap: 2px;
+    max-height: calc(100dvh - 110px); overflow-y: auto;
+  }
+  .hj-bar nav[data-open="true"] { display: flex; }
+  #contact h2 { font-size: clamp(2rem, 9vw, 3.5rem); }
+  #contact a { padding-inline: 14px; }
 }

@@ -1,0 +1,19 @@
+---
+{
+  "title": "Lessons from running language models locally",
+  "excerpt": "A practical look at privacy, performance, and the trade-offs of local-first AI development.",
+  "date": "2026-04",
+  "category": "Local LLMs",
+  "draft": false
+}
+---
+
+## Measure the wait in two parts
+
+A local chat app can feel slow even when the model generates text quickly. I separate the wait for the first token from the time spent generating the rest of the reply.
+
+With Ollama and Qwen3 4B, try the same short prompt twice. Record whether the model was already in memory. Then repeat with a longer conversation. Keep the model and output limit fixed so the comparison is useful.
+
+## Trace where the prompt goes
+
+Running inference locally is only one part of privacy. Check where the app stores conversation history, whether it logs prompts and whether any fallback sends text to a cloud service. For a local-only setup, test what happens when the model is unavailable.

@@ -1,0 +1,19 @@
+---
+{
+  "title": "Building useful AI products starts with the right problem",
+  "excerpt": "Why understanding the user and narrowing the scope matters more than adding every possible AI feature.",
+  "date": "2026-05",
+  "category": "AI Engineering",
+  "draft": false
+}
+---
+
+## Start with a decision
+
+For a traffic review tool, “detect vehicles” leaves a key question open. What does the reviewer need to decide? If the task is to check whether a car crossed a stop line during a red light, a bounding box alone tells only part of the story.
+
+A useful first version could show the same vehicle immediately before and after the crossing, the signal state and a timestamp. A reviewer can then check the sequence without watching the entire recording.
+
+## Test the awkward case
+
+Try a car that stops just short of the line. If a small shift in the bounding box triggers an alert, the next improvement is a better crossing rule. Adding another object class can wait.

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Run with the local dev server running. Screenshots can contain personal data.
 const {chromium}=require("playwright");
 const fs=require("node:fs");

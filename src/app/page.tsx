@@ -1,3 +1,4 @@
+import { listPosts } from "@/lib/blog";
 import ResumePreview from "@/components/sections/ResumePreview";
 import Journey from "@/components/sections/Journey";
 import ProjectFilters from "@/components/sections/ProjectFilters";
@@ -19,20 +20,7 @@ import { ArrowRight } from "lucide-react";
 
 import { featuredProjects } from "@/data/projects";
 
-const posts = [
-  {
-    date: "May 2026",
-    title: "Building useful AI products starts with the right problem",
-    excerpt:
-      "Why understanding the user and narrowing the scope matters more than adding every possible AI feature.",
-  },
-  {
-    date: "April 2026",
-    title: "Lessons from running language models locally",
-    excerpt:
-      "A practical look at privacy, performance, and the trade-offs of local-first AI development.",
-  },
-];
+const posts = listPosts();
 
 function ArrowIcon() {
   return (
@@ -201,12 +189,12 @@ export default function Home() {
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {posts.map((post, index) => (
-              <article className="glass-card p-8" key={post.title}>
+              <article className="glass-card p-8" key={post.slug}>
                 <div className="mb-10 flex items-center justify-between">
                   <span className="font-mono text-xs text-primary">
                     / 0{index + 1}
                   </span>
-                  <span className="text-xs text-muted">{post.date}</span>
+                  <span className="text-xs text-muted"><time dateTime={post.date}>{new Date(post.date + "-01T00:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}</time></span>
                 </div>
                 <h3 className="font-heading text-2xl leading-tight">
                   {post.title}
