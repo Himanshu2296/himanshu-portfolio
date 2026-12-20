@@ -1,0 +1,13 @@
+.jt-entry[data-kind="Internship"] .jt-card {
+  border-color:#ad88ff56;
+  background:radial-gradient(ellipse at top right,#39245f70,transparent 70%),#0d0e1b;
+}
+.intern-brand { display:flex; align-items:center; gap:14px; }
+.intern-brand > span { flex:none; display:grid; place-items:center; width:44px; height:44px; border:1px solid #bc9aff66; border-radius:14px; background:#af86ff17; color:var(--tint); }
+.intern-company { font-weight:600; color:#eee9ff; font-size:17px; line-height:1.45; }
+.intern-panel h3 { margin-top:20px; padding-top:18px; border-top:1px solid #ffffff1c; }
+.intern-panel h4 { margin-top:18px; font-size:16px; letter-spacing:normal; }
+.intern-panel .intern-tools { display:flex; flex-wrap:wrap; list-style:none; padding:0; gap:8px; margin-top:18px; }
+.intern-tools li { background:#b596ff17; border-radius:14px; padding:4px 12px; font-size:13px; }
+.intern-panel a { display:inline-flex; align-items:center; gap:8px; color:#d8c5ff; margin-top:14px; min-height:44px; }
+.intern-panel a:hover { text-decoration:underline; }

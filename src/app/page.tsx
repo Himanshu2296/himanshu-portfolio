@@ -1,3 +1,6 @@
+import ResumePreview from "@/components/sections/ResumePreview";
+import Journey from "@/components/sections/Journey";
+import ProjectFilters from "@/components/sections/ProjectFilters";
 import ContactPanel from "@/components/sections/ContactPanel";
 import { email, networks, openToWork } from "@/data/availability";
 import CurrentlyLearning from "@/components/sections/CurrentlyLearning";
@@ -110,55 +113,7 @@ export default function Home() {
             title="Featured projects."
             description="Local AI, computer vision and machine learning projects."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-2">
-            {featuredProjects.map((project, index) => (
-              <article
-                className="glass-card group flex flex-col p-6 md:p-8"
-                key={project.slug} id={project.slug}
-              >
-                <div className="mb-7 flex flex-wrap gap-2 items-center justify-between">
-                  <span className="font-mono text-xs text-primary">
-                    / {String(index + 1).padStart(2, "0")} · {project.category}
-                  </span>
-                  {project.status && (
-                    <span className="text-xs text-slate-300">{project.status}</span>
-                  )}
-                </div>
-                <h3 className="font-heading text-2xl">{project.title}</h3>
-                <p className="mt-4 flex-1 text-sm leading-7 text-muted">
-                  {project.description}
-                </p>
-                <div className="mt-7 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-white/10 px-3 py-1 font-mono text-[0.65rem] text-slate-400"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                {(project.repository || project.demo) && (
-                  <div className="mt-5 flex flex-wrap gap-4 text-sm text-primary">
-                    {project.repository && (
-                      <a href={project.repository} target="_blank" rel="noopener noreferrer"
-                        aria-label={project.title + " source on GitHub"}
-                        className="action-link min-h-11 hover:underline">
-                        GitHub <ArrowRight aria-hidden="true" />
-                      </a>
-                    )}
-                    {project.demo && (
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer"
-                        aria-label={project.title + " live demo"}
-                        className="action-link min-h-11 hover:underline">
-                        Live demo <ArrowRight aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
+          <ProjectFilters projects={featuredProjects} />
           <a
             href={profile.social.github}
             target="_blank"
@@ -176,54 +131,18 @@ export default function Home() {
         </section>
 
         <section id="resume" className="container-custom section-padding">
-          <div className="grid gap-14 lg:grid-cols-[0.75fr_1.25fr]">
+          <div className="space-y-10">
             <SectionHeading
               number="03"
               label="Resume"
-              title="Learning, building, improving."
-              description="A snapshot of my education and current direction."
+              title="Education & experience"
+              description="My studies, internship and current work in AI."
             />
             <div className="space-y-5">
-              <article className="glass-card p-7 md:p-9">
-                <div className="flex flex-wrap justify-between gap-4">
-                  <div>
-                    <p className="section-label">Current focus</p>
-                    <h3 className="mt-3 font-heading text-2xl">
-                      AI &amp; ML Development
-                    </h3>
-                  </div>
-                  <span className="font-mono text-xs text-primary">
-                    2026 - Present
-                  </span>
-                </div>
-                <p className="mt-5 text-sm leading-7 text-muted">
-                  Building hands-on projects across generative AI, computer
-                  vision, local language models, and intelligent automation.
-                </p>
-              </article>
-
-              <article className="glass-card p-7 md:p-9">
-                <div className="flex flex-wrap justify-between gap-4">
-                  <div>
-                    <p className="section-label">Education</p>
-                    <h3 className="mt-3 font-heading text-2xl">
-                      {profile.education.degree}
-                    </h3>
-                  </div>
-                  <span className="font-mono text-xs text-primary">
-                    {profile.education.year}
-                  </span>
-                </div>
-                <p className="mt-3 font-semibold text-slate-300">
-                  {profile.education.branch}
-                </p>
-                <p className="mt-2 text-sm text-muted">
-                  {profile.education.institution}
-                </p>
-              </article>
+              <Journey />
 
               {hasResume ? (
-                <a className="action-link text-primary" href="/resume.pdf" download>Download resume <ArrowIcon /></a>
+                <ResumePreview name={profile.name} />
               ) : email ? (
               <a
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-bold transition-colors hover:border-primary hover:text-primary"

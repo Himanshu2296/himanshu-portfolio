@@ -1,0 +1,13 @@
+.degree-info { margin-top:20px; border-top:1px solid #ffffff24; padding-top:18px; }
+.degree-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; color:#91edff; font-size:14px; }
+.degree-years { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:12px 0 0; padding:0; }
+.degree-years li { color:#aebcd3; font:12px/1.5 var(--font-inter,sans-serif); text-align:center; }
+.degree-years li::before { content:""; display:block; margin-bottom:7px; height:6px; border-radius:4px; background:#354358; }
+.degree-years li[data-complete=true]::before { background:#68def9; }
+.degree-years li[aria-current] { color:#e6dcff; font-weight:700; }
+.degree-years li[aria-current]::before { background:#bd9cff; box-shadow:0 0 10px #a775ff70; }
+.degree-project { margin-top:18px; padding-left:14px; border-left:2px solid var(--tint); }
+.degree-project h4 { color:#e5edff; font-size:15px; letter-spacing:normal; }
+.degree-project p { color:#bdcce3; margin-top:6px; font-size:14px; line-height:1.6; }
+.degree-info summary { cursor:pointer; padding:14px 0; color:#88eaff; font-size:14px; }
+.degree-info summary:focus-visible { outline:2px solid #88eaff; }

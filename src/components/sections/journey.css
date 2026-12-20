@@ -1,0 +1,97 @@
+.jt-list {
+  --rail: 50%;
+  --node: 46px;
+  position:relative; isolation:isolate;
+  list-style:none; padding:0; margin:0 auto 32px;
+  max-width:1140px;
+}
+.jt-list::before {
+  content:""; position:absolute; z-index:-1;
+  inset:0 auto 0 var(--rail); width:2px; transform:translateX(-50%);
+  background:linear-gradient(transparent,#5eeaff 10%,#ad87ff 54%,#78bcff 88%,transparent);
+  box-shadow:0 0 14px #76baff44;
+}
+.jt-entry {
+  --tint:#63ebff; --shift:-14px;
+  display:grid; grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);
+  align-items:center; padding:12px 0; overflow-wrap:anywhere;
+}
+.jt-entry[data-kind="Internship"] { --tint:#c2a2ff; }
+.jt-entry[data-kind="Education"] { --tint:#89c7ff; }
+.jt-entry[data-kind="Activity"] { --tint:#64e7bd; }
+.jt-node {
+  grid-column:2; grid-row:1; justify-self:center;
+  display:grid; place-items:center; width:var(--node); height:var(--node);
+  color:var(--tint); border:1px solid currentColor; border-radius:50%;
+  background:#09111e; box-shadow:0 0 0 6px #070b14,0 0 22px #679aff55;
+}
+.jt-date,.jt-card .jt-kind {
+  color:var(--tint); font:600 12px/1.6 var(--font-jetbrains,monospace);
+}
+.jt-date { grid-column:3; grid-row:1; }
+.jt-card .jt-kind { letter-spacing:.13em; text-transform:uppercase; }
+.jt-card {
+  grid-column:1; grid-row:1; min-width:0;
+  border:1px solid #ffffff20; border-radius:24px;
+  padding:clamp(20px,2.5vw,34px); background:#0b101b;
+  background:linear-gradient(130deg,color-mix(in srgb,var(--tint) 6%,#0b101b),#090c14 85%);
+}
+.jt-card h3 { margin:10px 0 0; font-size:clamp(22px,2.3vw,32px); line-height:1.17; }
+.jt-card .jt-org { color:#e1e9fa; font-weight:500; margin-top:10px; line-height:1.5; }
+.jt-card .jt-summary,.jt-card ul { color:#b9c6da; font-size:15px; line-height:1.7; margin-top:12px; }
+.jt-card ul { padding-left:20px; list-style:disc; }
+.jt-card li::marker { color:var(--tint); }
+@media (min-width:860px) {
+  .jt-entry:nth-child(even) { --shift:14px; }
+  .jt-entry:nth-child(even) .jt-card { grid-column:3; }
+  .jt-entry:nth-child(even) .jt-date { grid-column:1; text-align:right; }
+}
+@media (max-width:859.98px) {
+  .jt-list { --node:36px; --rail:18px; }
+  .jt-entry { grid-template-columns:36px minmax(0,1fr); column-gap:14px; row-gap:6px; --shift:0px; }
+  .jt-node { grid-column:1; }
+  .jt-date { grid-column:2; }
+  .jt-card { grid-column:2; grid-row:2; padding:18px; border-radius:18px; }
+}
+@keyframes jt-slide {
+  from { opacity:.45; transform:translate(var(--shift),10px); }
+  to { opacity:1; transform:none; }
+}
+@keyframes jt-pop { from { transform:scale(.78); } 65% { transform:scale(1.09); } to { transform:none; } }
+@media (prefers-reduced-motion:no-preference) {
+  .jt-enter .jt-card { animation:jt-slide .48s ease-out; }
+  .jt-enter .jt-node { animation:jt-pop .42s ease-out; }
+  .jt-card { transition:border-color .2s; }
+}
+@media (hover:hover) { .jt-card:hover { border-color:var(--tint); } }
+#top[data-still="true"] ~ #resume .jt-entry > * { animation:none; }
+
+/* Phase 7.7 */
+#resume :is(.jt-entry,.jt-card,.degree-heading,.intern-brand,.ms-links,.ms-type,.cv-showcase) > * {
+  min-width:0; overflow-wrap:anywhere;
+}
+#resume :is(.ms-type,.ms-links,.intern-brand,.intern-panel a) > :is(svg,span:first-child) { flex-shrink:0; }
+#resume .intern-panel a { max-width:100%; }
+#resume .degree-info summary { min-height:44px; }
+#resume .jt-card h3, #resume .hj-milestones h4 { text-wrap:balance; }
+#resume .jt-entry { scroll-margin-top:12px; }
+#resume .jt-entry:focus-within .jt-card { border-color:var(--tint); }
+@media (max-width:480px) {
+  #resume .jt-list { --rail:15px; --node:30px; }
+  #resume .jt-entry { grid-template-columns:30px minmax(0,1fr); column-gap:10px; }
+  #resume .jt-node svg { width:16px; height:16px; }
+  #resume .jt-card { padding:16px; }
+  #resume .jt-card h3 { font-size:20px; }
+  #resume .intern-brand { gap:9px; }
+  #resume .intern-brand > span { width:34px; height:34px; }
+  #resume .degree-years { gap:4px; }
+  #resume .degree-years li { font-size:11px; }
+  #resume .hj-milestones { gap:12px; }
+  #resume .hj-milestones h4 { margin-top:14px; }
+}
+@media (max-width:319px) {
+  #resume .degree-years { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #resume .jt-card,#resume .jt-node { animation:none; transition:none; }
+}

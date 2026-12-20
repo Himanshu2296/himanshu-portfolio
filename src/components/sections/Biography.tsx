@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { education, internship } from "@/data/journey";
 import "./biography.css";
 
 export default function Biography() {
@@ -26,10 +27,12 @@ export default function Biography() {
         locally through Ollama.
       </p>
       <p>
-        I’m a third-year B.Tech student at Bansal Institute of Engineering &amp;
-        Technology in Lucknow, specializing in AI and machine learning.
-        I also worked as a <strong>Machine Learning Intern at LearnDepth</strong> from
-        August to September 2026.
+        {education.visible && (
+          <>I’m studying for a {education.title} at {education.organization}, with a focus on AI and machine learning.</>
+        )}
+        {internship.visible && (
+          <>{" "}I worked as a <strong>{internship.title} at {internship.organization}</strong> ({internship.period}).</>
+        )}
       </p>
       <p>
         In <strong>TrafficGuard AI</strong>, my college project, I’m exploring
