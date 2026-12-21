@@ -17,3 +17,21 @@ With Ollama and Qwen3 4B, try the same short prompt twice. Record whether the mo
 ## Trace where the prompt goes
 
 Running inference locally is only one part of privacy. Check where the app stores conversation history, whether it logs prompts and whether any fallback sends text to a cloud service. For a local-only setup, test what happens when the model is unavailable.
+
+## Measuring LLM Inference Speed
+
+We can calculate the generation speed of a local
+language model using Python.
+
+```python
+def tokens_per_second(count, seconds):
+    if seconds <= 0:
+        raise ValueError("Duration must be positive")
+
+    return count / seconds
+
+
+speed = tokens_per_second(120, 4)
+
+print(f"Speed: {speed} tokens/sec")
+```

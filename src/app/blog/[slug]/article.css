@@ -1,0 +1,32 @@
+.hj-reader {width:min(90%,68rem);margin:auto;padding:3rem 0 6rem;color:#eef5ff;overflow-wrap:anywhere}
+.hj-reader a {color:#54eaff}
+.hj-reader a:hover {text-decoration:underline;text-underline-offset:.25em}
+.hj-reader a:focus-visible {outline:2px solid #ad93ff;outline-offset:4px}
+.hj-reader header {padding:clamp(3rem,7vw,6rem) 0 2.5rem;border-bottom:1px solid #ffffff24;background:radial-gradient(ellipse closest-side at 65% 50%,#714bff17,transparent)}
+.hj-reader header>span,.hj-reading nav strong,.hj-reader small {font:600 .77rem monospace;letter-spacing:.13em;text-transform:uppercase;color:#64ebff}
+.hj-reader h1 {font-size:clamp(2.25rem,6vw,4.8rem);letter-spacing:-.055em;line-height:1.06;text-wrap:balance;margin:1rem 0 1.5rem}
+.hj-reader header p {font-size:1.2rem;color:#bdc8da;line-height:1.6;max-width:60ch}
+.hj-reader header div {display:flex;gap:.65rem 1.25rem;flex-wrap:wrap;margin-top:2rem;color:#bac5d6;font-size:.9rem}
+.hj-reader b {color:white}
+.hj-reading {display:flex;gap:clamp(2rem,6vw,5rem);align-items:start;margin:3rem 0}
+.hj-reading nav {order:1;position:sticky;top:6rem;max-height:70vh;overflow:auto;flex:1;padding:1rem;border-left:1px solid #907aff66}
+.hj-reading nav a {display:block;padding:.65rem 0;color:#c6cfe2;font-size:.94rem}
+.hj-reading nav a[data-sub=true] {padding-left:1rem}
+.hj-prose {min-width:0;width:min(68%,66ch);font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.85;color:#ced8e7}
+.hj-prose :is(h2,h3) {scroll-margin-top:6rem;font-weight:700;color:white;line-height:1.24;letter-spacing:-.035em;margin:2em 0 .7em}
+.hj-prose h2 {font-size:1.65em}
+.hj-prose h3 {font-size:1.3em}
+.hj-prose > :first-child {margin-top:0}
+.hj-prose :is(p,ul,ol,pre,blockquote) {margin-bottom:1.25em}
+.hj-prose :is(ul,ol) {padding-left:1.5em;list-style:revert}
+.hj-prose blockquote {border-left:3px solid #9676ff;padding-left:1em}
+.hj-prose pre {overflow:auto;padding:1em;background:#111522;border-radius:1em;font-size:.9em}
+.hj-prose img {max-width:100%;height:auto}
+.hj-reader>nav {display:flex;flex-wrap:wrap;gap:1rem;padding-top:2rem;border-top:1px solid #ffffff24}
+.hj-reader>nav a {flex:1 1 16rem;border-radius:1rem;border:1px solid #ffffff24;padding:1.25rem;color:white}
+.hj-reader small {display:block;margin-bottom:.6rem}
+@media(max-width:800px){
+  .hj-reading {display:block;margin:2rem 0}
+  .hj-reading nav {position:static;max-height:none;margin-bottom:2rem}
+  .hj-prose {width:100%}
+}

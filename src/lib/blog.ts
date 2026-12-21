@@ -30,9 +30,17 @@ function published() {
     .sort((a,b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
+function openingParagraph(body: string) {
+  const paragraph = body.split(/\n\s*\n/).map(part => part.trim())
+    .find(part => /^[\p{L}\p{N}“"‘]/u.test(part) && !/[<>{}]/.test(part));
+  if (!paragraph) return "";
+  const words = paragraph.split(/\s+/);
+  return words.slice(0, 65).join(" ") + (words.length > 65 ? "…" : "");
+}
+
 export function listPosts() {
-  return published().map(({ slug, title, excerpt, category, date, minutes }) =>
-    ({ slug, title, excerpt, category, date, minutes }));
+  return published().map(({ slug, title, excerpt, category, date, minutes, body }) =>
+    ({ slug, title, excerpt, category, date, minutes, preview: openingParagraph(body) }));
 }
 
 export function getPost(slug: string) {

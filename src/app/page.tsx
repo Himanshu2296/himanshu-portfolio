@@ -1,4 +1,4 @@
-import { listPosts } from "@/lib/blog";
+import Journal from "@/components/sections/Journal";
 import ResumePreview from "@/components/sections/ResumePreview";
 import Journey from "@/components/sections/Journey";
 import ProjectFilters from "@/components/sections/ProjectFilters";
@@ -20,7 +20,6 @@ import { ArrowRight } from "lucide-react";
 
 import { featuredProjects } from "@/data/projects";
 
-const posts = listPosts();
 
 function ArrowIcon() {
   return (
@@ -180,32 +179,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="blog" className="container-custom section-padding">
-          <SectionHeading
-            number="05"
-            label="Journal"
-            title="Notes on AI, code, and learning."
-            description="Short reflections from my work and ongoing exploration."
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {posts.map((post, index) => (
-              <article className="glass-card p-8" key={post.slug}>
-                <div className="mb-10 flex items-center justify-between">
-                  <span className="font-mono text-xs text-primary">
-                    / 0{index + 1}
-                  </span>
-                  <span className="text-xs text-muted"><time dateTime={post.date}>{new Date(post.date + "-01T00:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}</time></span>
-                </div>
-                <h3 className="font-heading text-2xl leading-tight">
-                  {post.title}
-                </h3>
-                <p className="mt-4 text-sm leading-7 text-muted">
-                  {post.excerpt}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
+        <Journal />
 
         <ContactPanel email={email} links={networks} available={openToWork} resume={hasResume} />
 

@@ -1,0 +1,15 @@
+.hj-meter {position:fixed;inset:0 0 auto;height:4px;z-index:100;background:#101523;pointer-events:none}
+.hj-meter div {height:100%;transform-origin:left;background:linear-gradient(90deg,#09e6fa,#9974ff)}
+@media(prefers-reduced-motion:no-preference){.hj-meter div{transition:transform .12s linear}}
+@media(prefers-reduced-motion:reduce){html:has(#reader-top){scroll-behavior:auto!important}}
+.hj-share {padding:clamp(1rem,3vw,2rem);margin:2rem 0;border-radius:1.25rem;border:1px solid #ffffff21;background:linear-gradient(115deg,#092028,#111025)}
+.hj-end,.hj-actions-share {display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+.hj-end {justify-content:space-between;color:#86eedc;font-size:.94rem}
+.hj-share h2 {font-weight:650;font-size:1.45rem;margin:1rem 0}
+.hj-share :is(a,button) {display:inline-flex;align-items:center;min-height:44px;font-size:.94rem}
+.hj-actions-share :is(a,button) {border-radius:2rem;padding:.5rem 1rem;border:1px solid #ffffff38;color:#eef6ff;cursor:pointer}
+.hj-actions-share button {background:#57eaff;color:#061221;font-weight:650}
+.hj-actions-share :is(a,button):hover {border-color:#64e7ff}
+.hj-share :focus-visible {outline:2px solid #bcabff;outline-offset:3px}
+.hj-share p {min-height:1.5rem;margin-top:.65rem;color:#87efdf}
+.hj-share input {width:100%;padding:.7rem;background:#080f19;color:white}
