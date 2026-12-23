@@ -1,0 +1,26 @@
+.hj-return {
+  position:fixed;z-index:35;
+  right:calc(clamp(.75rem,2.5vw,2rem) + env(safe-area-inset-right,0px));
+  bottom:calc(clamp(1rem,3vw,2rem) + env(safe-area-inset-bottom,0px));
+  display:grid;place-items:center;width:52px;height:52px;
+  border-radius:50%;background:#091320;color:#85f3ff;
+  box-shadow:0 6px 24px #0007;
+}
+.hj-return[hidden],body:has(.hj-menu[aria-expanded=true]) .hj-return,
+body:has(dialog[open]) .hj-return {display:none}
+.hj-return-ring {position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:2.5;transform:rotate(-90deg)}
+.hj-return:focus-visible {outline:3px solid #c5adff;outline-offset:4px}
+.hj-return:hover {background:#10303d;color:white}
+html:has(#top[data-still=true]) {scroll-behavior:auto!important}
+@media(max-width:640px) {
+  .hj-return {width:46px;height:46px}
+  body:has(.hj-compose:focus-within) .hj-return {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:has(#top[data-still=false]) {scroll-behavior:smooth}
+  body:has(#top[data-still=false]) .hj-return svg:last-child {transition:transform .2s}
+  body:has(#top[data-still=false]) .hj-return:hover svg:last-child {transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce) {html:has(.hj-return) {scroll-behavior:auto!important}}
+@media(forced-colors:active) {.hj-return {border:2px solid LinkText;color:LinkText}}
+@media print {.hj-return {display:none}}

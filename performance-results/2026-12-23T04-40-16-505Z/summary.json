@@ -1,0 +1,109 @@
+{
+  "url": "http://localhost:3001/",
+  "node": "v24.17.0",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450HX",
+  "lighthouse": "13.9.1",
+  "build": "EhA4eRh40WfWXGTqJnnif",
+  "runs": [
+    {
+      "name": "mobile-1",
+      "performance": 94,
+      "LCP_ms": 2735.79435,
+      "FCP_ms": 1223.8629,
+      "CLS": 0,
+      "TBT_ms": 144.56854999999996,
+      "speedIndex_ms": 1884.1871670881317,
+      "transferred_bytes": 797915,
+      "JS_bytes": 214846,
+      "warnings": [],
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    {
+      "name": "mobile-2",
+      "performance": 94,
+      "LCP_ms": 2798.1127500000002,
+      "FCP_ms": 1215.4085,
+      "CLS": 0,
+      "TBT_ms": 141.29574999999977,
+      "speedIndex_ms": 1824.9541133217385,
+      "transferred_bytes": 494867,
+      "JS_bytes": 214846,
+      "warnings": [],
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    {
+      "name": "mobile-3",
+      "performance": 85,
+      "LCP_ms": 2968.7945999999997,
+      "FCP_ms": 1227.1473,
+      "CLS": 0,
+      "TBT_ms": 408.4263500000002,
+      "speedIndex_ms": 2200.733089836298,
+      "transferred_bytes": 493191,
+      "JS_bytes": 214766,
+      "warnings": [],
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    {
+      "name": "desktop-1",
+      "performance": 80,
+      "LCP_ms": 1052.223725,
+      "FCP_ms": 508.34765,
+      "CLS": 0,
+      "TBT_ms": 394.50000000000017,
+      "speedIndex_ms": 1305.2322971445117,
+      "transferred_bytes": 796977,
+      "JS_bytes": 214910,
+      "warnings": [],
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    {
+      "name": "desktop-2",
+      "performance": 72,
+      "LCP_ms": 905.4115999999998,
+      "FCP_ms": 528.3529,
+      "CLS": 0,
+      "TBT_ms": 681.5000000000001,
+      "speedIndex_ms": 1430.7933241504265,
+      "transferred_bytes": 459750,
+      "JS_bytes": 185306,
+      "warnings": [],
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    {
+      "name": "desktop-3",
+      "performance": 99,
+      "LCP_ms": 795.6007999999999,
+      "FCP_ms": 343.06719999999996,
+      "CLS": 0,
+      "TBT_ms": 2.5,
+      "speedIndex_ms": 767.7553378746918,
+      "transferred_bytes": 459750,
+      "JS_bytes": 185306,
+      "warnings": [],
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    }
+  ],
+  "medians": {
+    "mobile": {
+      "performance": 94,
+      "LCP_ms": 2798.1127500000002,
+      "FCP_ms": 1223.8629,
+      "CLS": 0,
+      "TBT_ms": 144.56854999999996,
+      "speedIndex_ms": 1884.1871670881317,
+      "transferred_bytes": 494867,
+      "JS_bytes": 214846
+    },
+    "desktop": {
+      "performance": 80,
+      "LCP_ms": 905.4115999999998,
+      "FCP_ms": 508.34765,
+      "CLS": 0,
+      "TBT_ms": 394.50000000000017,
+      "speedIndex_ms": 1305.2322971445117,
+      "transferred_bytes": 459750,
+      "JS_bytes": 185306
+    }
+  }
+}

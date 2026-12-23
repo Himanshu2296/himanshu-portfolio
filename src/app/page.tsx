@@ -1,3 +1,4 @@
+import SiteFooter from "@/components/layout/SiteFooter";
 import Journal from "@/components/sections/Journal";
 import ResumePreview from "@/components/sections/ResumePreview";
 import Journey from "@/components/sections/Journey";
@@ -183,16 +184,8 @@ export default function Home() {
 
         <ContactPanel email={email} links={networks} available={openToWork} resume={hasResume} />
 
-        <footer className="container-custom py-10">
-          <div className="divider mb-8" />
-          <div className="flex flex-wrap items-center justify-between gap-6">
-            <p className="font-mono text-xs text-muted">
-              &copy; 2026 {profile.name}
-            </p>
-            <a className="action-link text-primary" href="#top">Back to top ↑</a>
-          </div>
-        </footer>
       </main>
+      <SiteFooter name={profile.name} />
     </>
   );
 }

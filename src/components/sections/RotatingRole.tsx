@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePreferences } from "../layout/preferences";
 import { Pause, Play } from "lucide-react";
 
 const roles = [
@@ -11,11 +12,12 @@ const roles = [
 ];
 
 export default function RotatingRole() {
+  const { still } = usePreferences();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || still) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: number | undefined;
     function schedule() {
@@ -34,7 +36,7 @@ export default function RotatingRole() {
       motion.removeEventListener("change", schedule);
       document.removeEventListener("visibilitychange", schedule);
     };
-  }, [paused]);
+  }, [paused, still]);
 
   return (
     <div className="hj-role hj-rotation">
@@ -44,10 +46,10 @@ export default function RotatingRole() {
           <span key={role} data-active={index === i}>{role}</span>
         ))}
       </span>
-      <button type="button" aria-label={paused ? "Resume role rotation" : "Pause role rotation"}
+      {!still && <button type="button" aria-label={paused ? "Resume role rotation" : "Pause role rotation"}
         onClick={() => setPaused(value => !value)}>
         {paused ? <Play size={13} /> : <Pause size={13} />}
-      </button>
+      </button>}
     </div>
   );
 }

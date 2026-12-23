@@ -1,0 +1,29 @@
+.hj-profiles {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));
+  gap:.75rem;margin:1.5rem 0 0;padding:0;list-style:none;
+}
+.hj-profiles li {position:relative;min-width:0}
+.hj-profiles li a {
+  width:100%;min-height:52px;padding:.65rem .5rem;justify-content:center;
+  border:1px solid #ffffff24;border-radius:1rem;background:#11162199;
+  font-size:.88rem;font-weight:600;color:#e0eafa;
+}
+.hj-profiles li svg {width:20px;height:20px;flex:none;color:#80eaff}
+.hj-profiles li:nth-child(even) svg {color:#c3acff}
+.hj-profiles li a:is(:focus-visible,:hover) {
+  background:#102e39;border-color:#68d9ee;color:white;
+}
+.hj-profiles [role=tooltip] {
+  position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+  z-index:2;width:max-content;max-width:100%;padding:.45rem .55rem;
+  color:#09101c;background:#e2f7ff;border-radius:.55rem;font-size:.78rem;
+  text-align:center;pointer-events:auto;
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) {
+  .hj-profiles li a {transition:background-color .18s,border-color .18s}
+  .hj-profiles li a:hover svg {transform:translateY(-2px)}
+}
+@media(max-width:400px) {
+  .hj-profiles {grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .hj-profiles li a {gap:.35rem;font-size:.81rem;flex-wrap:wrap}
+}

@@ -3,13 +3,14 @@
 import VoiceIntro from "./VoiceIntro";
 import NeuralField from "./NeuralField";
 import { ArrowDown, Pause, Play } from "lucide-react";
-import { useState, useRef, type ReactNode } from "react";
+import { usePreferences, changePreferences } from "../layout/preferences";
+import { useRef, type ReactNode } from "react";
 import "./hero.css";
 import "./hero-footer.css";
 
 export default function Hero({ children }: { children: ReactNode }) {
   const scene = useRef<HTMLDivElement>(null);
-  const [still, setStill] = useState(false);
+  const { still } = usePreferences();
   function move(x: number, y: number) {
     const root = scene.current?.parentElement;
     root?.style.setProperty("--field-x", -x + "px");
@@ -18,7 +19,7 @@ export default function Hero({ children }: { children: ReactNode }) {
     scene.current?.style.setProperty("--dy", y + "px");
   }
   return (
-    <section data-still={still} id="top" className="hj-hero" aria-labelledby="hero-name"
+    <section data-still={still} id="top" tabIndex={-1} className="hj-hero" aria-labelledby="hero-name"
       onPointerMove={event => {
         if (still || event.pointerType !== "mouse" || !window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)").matches) return;
         const rect = event.currentTarget.getBoundingClientRect();
@@ -35,7 +36,7 @@ export default function Hero({ children }: { children: ReactNode }) {
         </a>
         <button className="hj-toggle" type="button" onClick={() => {
           move(0, 0);
-          setStill(!still);
+          changePreferences({ still: !still });
         }}>
           {still ? <Play size={13} /> : <Pause size={13} />}
           {still ? "Play effects" : "Pause effects"}

@@ -1,0 +1,12 @@
+import {readFileSync} from "node:fs";
+import {stripTypeScriptTypes} from "node:module";
+import assert from "node:assert/strict";
+const code=readFileSync("src/components/sections/contactFeedback.ts","utf8");
+const {feedback,secondsLeft}=await import("data:text/javascript,"+encodeURIComponent(stripTypeScriptTypes(code)));
+assert.deepEqual([0,1000,59500,60000,72000].map(t=>secondsLeft(60000,t)),[60,59,1,0,0]);
+assert.equal(feedback(429,"25").delay,25);
+for (const bad of [null,"","-1","NaN","1.2","999999"]) assert.equal(feedback(429,bad).delay,60);
+for (const status of [0,400,403,413,422,502,503]) assert.equal(feedback(status).delay,0);
+assert.match(feedback(403).title,/Verification/);
+assert.match(feedback(503).title,/unavailable/);
+console.log("Feedback tests passed");

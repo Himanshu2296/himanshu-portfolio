@@ -1,0 +1,49 @@
+.hj-skip {position:fixed;z-index:100;top:8px;left:8px;transform:translateY(-160%);background:#77efff;color:#041220;padding:12px 16px;border-radius:12px}
+.hj-skip:focus {transform:none}
+.hj-settings-button,.hj-settings button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;cursor:pointer;color:#8feeff}
+.hj-settings-button:hover {background:#ffffff14;border-radius:50%}
+.hj-settings {margin:auto;width:min(92vw,29rem);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:1.4rem;padding:clamp(1rem,4vw,1.7rem);color:#f6fbff;background:linear-gradient(140deg,#09212b,#101120 65%);border:1px solid #688a9b;font:400 1rem/1.5 system-ui;letter-spacing:normal;color-scheme:dark}
+.hj-settings::backdrop {background:#02050bbb}
+.hj-settings-head,.hj-settings label {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;min-height:54px;border-bottom:1px solid #ffffff22}
+.hj-settings-head h2 {font-size:1.25rem;font-weight:650}
+.hj-settings input {accent-color:#65edff;width:22px;height:22px}
+.hj-settings select {background:#08131e;border:1px solid #93b1c9;border-radius:.5rem;padding:.4rem}
+.hj-settings p {font-size:.9rem;color:#c3d4e6;margin:.65rem 0}
+.hj-settings summary {cursor:pointer;min-height:44px;padding:.7rem 0;color:#9cf2ff}
+.hj-settings .hj-reset {font-weight:600;text-decoration:underline;text-underline-offset:4px}
+:where(.hj-settings,.hj-settings-button,.hj-reader,.hj-bar,main,footer) :focus-visible,.hj-settings-button:focus-visible {outline:2px solid #a1edff;outline-offset:3px}
+html[data-hj-size="112"] {font-size:112%}
+html[data-hj-size="125"] {font-size:125%}
+html[data-hj-motion=off],html[data-hj-motion=off] body *,html[data-hj-motion=off] body *::before,html[data-hj-motion=off] body *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-hj-motion=off] .hj-art {transform:none!important}
+html[data-hj-contrast=high] body {background:#000!important;color:white}
+html[data-hj-contrast=high] :is(.hj-bar,.hj-settings,.hj-copy,.hj-connect,.hj-footer-panel,.hj-share,.hj-journal article,.glass-card,.hj-reader) {background:#000!important;color:white!important;border-color:white!important}
+html[data-hj-contrast=high] .hj-copy {padding:.8rem;border-radius:1rem}
+html[data-hj-contrast=high] :is(h1,h2,h3,h1 span,h2 span,.hj-wordmark,.text-muted,.hj-prose p,.hj-copy p,.hj-journal p,.hj-settings p) {background-image:none!important;color:#fff!important;-webkit-text-fill-color:currentColor!important}
+html[data-hj-contrast=high] :is(a,button,summary,input,textarea,select) {background:#000!important;color:#9cffff!important;border-color:white!important}
+html[data-hj-contrast=high] :is(a[aria-current],button[aria-pressed=true]) {text-decoration:underline!important}
+html[data-hj-contrast=high] :focus-visible {outline:3px solid #ffef56!important}
+@media(width < 768px) {
+  .hj-bar .hj-settings-button {margin-left:auto}
+  .hj-bar .hj-settings-button ~ .action-link {margin-left:0}
+}
+@media(width < 360px) {
+  .hj-bar .action-link svg {display:none}
+  .hj-bar .hj-settings-button ~ .action-link {margin-right:4px}
+}
+/* Narrow screens and enlarged text */
+html:has(.hj-settings[open]) {overflow:hidden}
+.hj-settings {overflow-wrap:anywhere}
+.hj-settings select {min-height:44px;max-width:100%}
+.hj-settings label {padding-block:.4rem}
+.hj-settings-head h2 {flex:1;min-width:0}
+.hj-settings-head button,.hj-bar .hj-settings-button {flex:none}
+.hj-settings summary {line-height:1.5}
+@media (max-width:400px) {
+  .hj-bar .action-link {font-size:14px;white-space:nowrap}
+  .hj-site-footer .hj-footer-panel {padding:1rem}
+  .hj-site-footer .hj-footer-base {flex-wrap:wrap}
+  .hj-site-footer .hj-footer-base a {max-width:100%}
+  .hj-site-footer nav a {max-width:100%;overflow-wrap:anywhere}
+  .hj-settings-head h2 {font-size:1.06rem}
+}

@@ -1,0 +1,32 @@
+.hj-bar #primary-links a::after {display:none}
+.hj-bar #primary-links a[aria-current],.hj-bar .action-link[aria-current] {color:#66edff}
+.hj-bar .action-link[aria-current] {text-decoration:underline;text-underline-offset:6px}
+.hj-bar :is(a,button):focus-visible {outline:2px solid #bfaaff;outline-offset:3px;border-radius:6px}
+.hj-nav-marker {display:none}
+@media(min-width:768px) {
+  .hj-bar #primary-links {position:relative}
+  .hj-nav-marker {
+    display:block;position:absolute;left:0;bottom:2px;height:3px;border-radius:4px;
+    width:var(--hj-marker-width,0);transform:translateX(var(--hj-marker-x,0px));
+    background:linear-gradient(90deg,#34efff,#aa8aff);box-shadow:0 0 10px #44ecff66;
+    pointer-events:none;opacity:0;
+  }
+  #primary-links:has(a[aria-current]) .hj-nav-marker {opacity:1}
+}
+@media(max-width:767.98px) {
+  .hj-bar #primary-links a {padding-inline:1rem;border-radius:.65rem}
+  .hj-bar #primary-links a[aria-current] {
+    background:linear-gradient(100deg,#14dff51a,#9771ed12);
+    box-shadow:inset 3px 0 #52ecff;
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hj-nav-marker {transition:transform .23s ease,width .23s ease,opacity .15s}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hj-bar,.hj-bar #primary-links a {transition:none}
+}
+body:has(#top[data-still=true]) :is(.hj-bar,.hj-nav-marker,#primary-links a) {transition:none}
+@media(forced-colors:active) {
+  .hj-bar a[aria-current] {text-decoration:underline}
+}

@@ -2,8 +2,6 @@ import { ImageResponse } from "next/og";
 import { getPost, listPosts } from "@/lib/blog";
 import { author } from "@/lib/journalSeo";
 
-export const dynamic = "force-static";
-
 export function generateStaticParams() {
   return listPosts().map(({ slug }) => ({ slug }));
 }

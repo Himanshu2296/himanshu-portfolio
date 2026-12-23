@@ -1,5 +1,6 @@
 "use client";
 
+import DisplaySettings from "@/components/layout/DisplaySettings";
 import { useEffect, useState } from "react";
 import { progress, shareData } from "./reading";
 
@@ -59,6 +60,7 @@ export default function ReadingTools({ title }: { title: string }) {
         <div style={{ transform: `scaleX(${percent / 100})` }} />
       </div>
       <div className="hj-end">
+        <DisplaySettings />
         <span>{percent === 100 ? "✓ End of article" : percent + "% through article"}</span>
         <a href="#reader-top">Back to top ↑</a>
       </div>

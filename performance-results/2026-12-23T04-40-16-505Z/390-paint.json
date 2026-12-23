@@ -1,0 +1,18 @@
+{
+  "largestContentfulPaint": {
+    "element": "DIV",
+    "id": "",
+    "className": "hj-art",
+    "url": "http://localhost:3001/images/himanshu.webp",
+    "paintMs": 2628
+  },
+  "heroRequests": [
+    {
+      "initiatedBy": "css",
+      "startMs": 148.40000000037253,
+      "endMs": 156.20000000018626,
+      "bytes": 75450
+    }
+  ],
+  "overflow": false
+}
