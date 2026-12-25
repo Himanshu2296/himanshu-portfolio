@@ -14,12 +14,21 @@ export default function ResumePreview({ name }: { name: string }) {
   const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
-    function sync() {
-      setExpanded(!!document.fullscreenElement && document.fullscreenElement === panel.current);
-    }
-    document.addEventListener("fullscreenchange", sync);
-    return () => document.removeEventListener("fullscreenchange", sync);
-  }, []);
+  if (!open) return;
+
+  function sync() {
+    setExpanded(
+      !!document.fullscreenElement &&
+      document.fullscreenElement === panel.current
+    );
+  }
+
+  document.addEventListener("fullscreenchange", sync);
+
+  return () => {
+    document.removeEventListener("fullscreenchange", sync);
+  };
+}, [open]);
 
   async function toggleSize() {
     if (document.fullscreenElement && document.fullscreenElement === panel.current) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WebVitals from "@/components/monitoring/WebVitals";
 
 import {
   Inter,
@@ -12,18 +13,24 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
   display: "swap",
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
+  preload: false,
+  adjustFontFallback: true,
 });
 
 export const metadata: Metadata = {
@@ -89,6 +96,7 @@ export default function RootLayout({
         `}
       >
         {children}
+        <WebVitals />
       </body>
     </html>
   );

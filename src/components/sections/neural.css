@@ -17,11 +17,21 @@
 .hj-field i:nth-of-type(3n) { color:#b29aff; }
 .hj-field b { width:2px; height:2px; margin:-1px; }
 .hj-signal { stroke-dasharray:8 92; }
-@keyframes hj-flow { to { stroke-dashoffset:-100; } }
+@keyframes hj-flow {
+  0%, 100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+}
 @keyframes hj-drift { from { transform:translateY(5px); opacity:.2; } to { transform:translateY(-7px); opacity:.95; } }
 @keyframes hj-pulse { from {opacity:.4} to {opacity:1; transform:scale(1.45)} }
 @media (prefers-reduced-motion:no-preference) {
-  .hj-field .hj-signal { animation:hj-flow 8s linear infinite; }
+  .hj-field .hj-signal {
+  animation: hj-flow 8s ease-in-out infinite;
+}
   .hj-field i { animation:hj-pulse 3s ease-in-out alternate infinite; }
   .hj-field b { animation:hj-drift 5s ease-in-out alternate infinite; }
 }
@@ -42,4 +52,21 @@
   .hj-toggle { display:none; }
   .hj-field { translate:none; opacity:.4; }
   .hj-art { transform:none; }
+}
+
+@media (max-width: 899px) {
+  .hj-field b {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .hj-field i {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .hj-field .hj-signal {
+    animation: none;
+    opacity: 0.65;
+  }
 }

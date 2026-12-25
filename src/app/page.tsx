@@ -53,7 +53,7 @@ export default function Home() {
       <Background />
 
       <Navbar />
-      <main className="relative z-10">
+      <main className="relative z-10 hj-home">
         <Hero>
           <div className="hj-status" data-open={openToWork}>{openToWork ? "Available for opportunities" : "AI & ML · Lucknow, India"}</div>
           <h1 id="hero-name">

@@ -1,7 +1,7 @@
 "use client";
 
 import { feedback, secondsLeft } from "./contactFeedback";
-import ContactChallenge from "./ContactChallenge";
+import dynamic from "next/dynamic";
 import { useCallback,useEffect, useRef, useState, type FormEvent } from "react";
 import { blank, messageLimit, minimum, validate, type Field } from "./contactValidation";
 
@@ -9,10 +9,33 @@ import "./contact-form.css";
 import { Copy, Mail } from "lucide-react";
 import { contactTopics, emailLink } from "@/data/contactTopics";
 
+const ContactChallenge = dynamic(() => import("./ContactChallenge"), { ssr: false });
+
 export default function ContactActions({ email, available }: {
   email: string; available: boolean;
 }) {
   const topics = contactTopics(available);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [verificationReady, setVerificationReady] = useState(false);
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const timer = window.setTimeout(() => {
+      setVerificationReady(true);
+      }, 0);
+
+      return () => window.clearTimeout(timer);
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setVerificationReady(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "300px" });
+    observer.observe(form);
+    return () => observer.disconnect();
+  }, []);
   const [selected, setSelected] = useState("");
   const [notice, setNotice] = useState("");
   const [values, setValues] = useState(blank);
@@ -124,7 +147,7 @@ const cooldown = useCallback((seconds: number) => {
 
   return (
     <div className="hj-inquiry">
-      <form noValidate className="hj-compose" aria-label="Contact Himanshu" aria-busy={sending} onSubmit={prepare}
+      <form ref={formRef} onFocusCapture={() => setVerificationReady(true)} noValidate className="hj-compose" aria-label="Contact Himanshu" aria-busy={sending} onSubmit={prepare}
         onChange={() => { requestId.current = ""; setDelivery(null); setNotice(""); }}>
       <fieldset disabled={sending} aria-describedby="contact-hint">
         <legend>What would you like to discuss?</legend>
@@ -166,10 +189,10 @@ const cooldown = useCallback((seconds: number) => {
       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
         <input aria-label="Leave empty" name="website" autoComplete="off" tabIndex={-1} ref={trap} />
       </div>
-      {!sending && !wait && <ContactChallenge onToken={setToken} />}
+      {verificationReady && !sending && !wait && <ContactChallenge onToken={setToken} />}
       <button className="hj-compose-button" type="submit" disabled={!token || wait > 0 || sending || (attempted && invalid)}>
         {sending ? <span className="hj-spinner" aria-hidden="true" /> : <Mail size={18} aria-hidden="true"/>}
-        {sending ? "Sending…" : wait ? `Try again in ${wait}s` : token ? "Send message" : "Waiting for verification"}
+        {sending ? "Sending…" : wait ? `Try again in ${wait}s` : token ? "Send message" : verificationReady ? "Waiting for verification" : "Verification starts near the form"}
       </button>
       {attempted && invalid && <p role="alert">Correct the highlighted fields to send your message.</p>}
       <p className="hj-mail-note">Your details and message go to Himanshu by email through Resend.</p>

@@ -1,25 +1,28 @@
+
 .hj-bio {
   display: grid;
   gap: 1.1rem;
   max-width: 64ch;
   color: #bdcadb;
 }
-.hj-bio p { margin: 0; font-size: 1rem; line-height: 1.7; }
+
+.hj-bio p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
 .hj-bio p:first-child {
   color: #f1f6fc;
   font-size: clamp(1.125rem, 1.55vw, 1.35rem);
   line-height: 1.5;
 }
-.hj-bio strong { color: #8beaff; font-weight: 600; }
-.hj-bio p:nth-child(2) strong { color: #ded5ff; }
-@keyframes hj-bio-enter {
-  from { opacity: .55; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+
+.hj-bio strong {
+  color: #8beaff;
+  font-weight: 600;
 }
-@media (prefers-reduced-motion: no-preference) {
-  #top[data-still="false"] ~ #about .hj-bio[data-entered] p {
-    animation: hj-bio-enter .48s ease-out backwards;
-  }
-  #top[data-still="false"] ~ #about .hj-bio[data-entered] p:nth-child(2) { animation-delay: .1s; }
-  #top[data-still="false"] ~ #about .hj-bio[data-entered] p:nth-child(3) { animation-delay: .2s; }
+
+.hj-bio p:nth-child(2) strong {
+  color: #ded5ff;
 }
