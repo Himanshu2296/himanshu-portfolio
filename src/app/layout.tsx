@@ -1,5 +1,7 @@
+
 import type { Metadata } from "next";
 import WebVitals from "@/components/monitoring/WebVitals";
+import { siteOrigin } from "@/lib/journalSeo";
 
 import {
   Inter,
@@ -9,6 +11,7 @@ import {
 
 import "./globals.css";
 
+// Font configuration
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -33,25 +36,51 @@ const jetbrainsMono = JetBrains_Mono({
   adjustFontFallback: true,
 });
 
+// Centralized SEO configuration
+const origin = siteOrigin();
+
+const siteTitle =
+  "Himanshu Jaiswal | AI & ML Developer";
+
+const siteDescription =
+  "Portfolio of Himanshu Jaiswal, an AI and Machine Learning developer exploring Generative AI, Computer Vision, LLMs and intelligent automation.";
+
+// Website metadata
 export const metadata: Metadata = {
+  metadataBase: origin
+    ? new URL(origin)
+    : undefined,
+
   title: {
-    default: "Himanshu Jaiswal | AI & ML Developer",
+    default: siteTitle,
     template: "%s | Himanshu Jaiswal",
   },
 
-  description:
-    "Portfolio of Himanshu Jaiswal, an AI and Machine Learning developer exploring Generative AI, Computer Vision, LLMs and intelligent automation.",
+  description: siteDescription,
+
+  applicationName: "Himanshu Jaiswal Portfolio",
+
+  robots: {
+    index: Boolean(origin),
+    follow: Boolean(origin),
+  },
 
   keywords: [
     "Himanshu Jaiswal",
     "AI Developer",
+    "AI Engineer",
     "Machine Learning",
+    "Deep Learning",
     "Generative AI",
     "Python Developer",
     "Computer Vision",
+    "Large Language Models",
     "LLM",
     "AI Agents",
+    "Agentic AI",
     "AI Automation",
+    "Retrieval Augmented Generation",
+    "RAG",
     "Portfolio",
   ],
 
@@ -64,22 +93,42 @@ export const metadata: Metadata = {
 
   creator: "Himanshu Jaiswal",
 
+  publisher: "Himanshu Jaiswal",
+
+  category: "Technology",
+
+  // Open Graph metadata
   openGraph: {
-    title: "Himanshu Jaiswal | AI & ML Developer",
+    title: siteTitle,
+
     description:
-      "Explore my projects in Artificial Intelligence, Machine Learning and Automation.",
+      "Explore my projects, research and technical skills in Artificial Intelligence, Machine Learning and Automation.",
+
     type: "website",
     locale: "en_IN",
     siteName: "Himanshu Jaiswal",
   },
 
+  // X (Twitter) metadata
   twitter: {
     card: "summary_large_image",
-    title: "Himanshu Jaiswal | AI & ML Developer",
+
+    title: siteTitle,
+
+    description:
+      "Explore my AI projects, technical skills and professional journey.",
+
     creator: "@himanshu2tech",
+  },
+
+  // Google Search Console verification
+  verification: {
+    google:
+      "nRW4vLJy_eTVRzUYIOW9Ezm87QI4V159EvF0QUS6t8c",
   },
 };
 
+// Root layout
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -96,6 +145,7 @@ export default function RootLayout({
         `}
       >
         {children}
+
         <WebVitals />
       </body>
     </html>
