@@ -2,6 +2,8 @@
 import type { Metadata } from "next";
 import WebVitals from "@/components/monitoring/WebVitals";
 import { siteOrigin } from "@/lib/journalSeo";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import {
   Inter,
@@ -147,6 +149,8 @@ export default function RootLayout({
         {children}
 
         <WebVitals />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
