@@ -21,6 +21,26 @@ import { ArrowRight } from "lucide-react";
 
 import { featuredProjects } from "@/data/projects";
 
+import type { Metadata } from "next";
+import { siteOrigin } from "@/lib/journalSeo";
+
+const origin = siteOrigin();
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: origin ? `${origin}/` : undefined,
+  },
+
+  openGraph: {
+    url: origin ? `${origin}/` : undefined,
+    title: "Himanshu Jaiswal | AI & ML Developer",
+    description:
+      "Explore my AI projects, research and technical skills.",
+    type: "website",
+    locale: "en_IN",
+    siteName: "Himanshu Jaiswal",
+  },
+};
 
 function ArrowIcon() {
   return (
