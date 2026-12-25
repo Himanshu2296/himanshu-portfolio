@@ -45,7 +45,15 @@ export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY?.trim();
   const from = process.env.CONTACT_FROM?.trim();
   const to = process.env.CONTACT_TO?.trim();
-  if (!key || !from || !to) return fail(503);
+  if (!key || !from || !to) {
+  console.error("[Contact API] Missing email configuration", {
+    hasResendKey: Boolean(key),
+    hasSender: Boolean(from),
+    hasRecipient: Boolean(to),
+  });
+
+  return fail(503);
+}
   const blocked = await guard(request, input.token, input.website);
   if (blocked) return blocked;
   const text = [name.trim(), company.trim(), reply.trim()].filter(Boolean).join("\n") +

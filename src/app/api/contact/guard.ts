@@ -32,10 +32,19 @@ export async function guard(request: Request, token: unknown, website: unknown) 
   const secret = process.env.TURNSTILE_SECRET_KEY;
   const host = process.env.CONTACT_HOSTNAME?.trim().toLowerCase();
   const ip = process.env.VERCEL === "1" ? request.headers.get("x-real-ip") : "shared";
-  if (!secret || !host || !ip) return reject(503);
+  if (!secret || !host || !ip) {
+  console.error("[Contact Guard] Missing configuration", {
+    hasSecret: Boolean(secret),
+    hasHostname: Boolean(host),
+    hasIP: Boolean(ip),
+  });
+
+  return reject(503);
+};
   try {
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret + "|" + ip));
     const key = "contact:" + Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2, "0")).join("");
+    console.info("[Contact Guard] Checking Redis");
     const delay = await limit(key + ":attempt", 600, 10);
     if (delay) return waitFor(delay);
     const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
@@ -44,9 +53,20 @@ export async function guard(request: Request, token: unknown, website: unknown) 
     });
     if (!response.ok) return reject(503);
     const check = await response.json();
+    console.info("[Contact Guard] Siteverify result", {
+      success: check.success === true,
+      hostnameMatches: check.hostname === host,
+      actionMatches: check.action === "contact",
+    });
     if (check.success !== true || check.hostname !== host || check.action !== "contact")
       return reject(403);
     const cooldown = await limit(key + ":send", 60, 1);
     return cooldown ? waitFor(cooldown) : null;
-  } catch { return reject(503); }
+  } catch (error) {
+  console.error("[Contact Guard] Security service failed", {
+    type: error instanceof Error ? error.name : "UnknownError",
+  });
+
+  return reject(503);
+}
 }
